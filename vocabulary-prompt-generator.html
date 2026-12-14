@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生詞簡報製作提示詞生成器｜AI 華語教學備課系統</title>
+<style>
+:root{--green:#244c3b;--green2:#35634d;--cream:#f7f7f1;--paper:#fff;--ink:#26352d;--muted:#718078;--line:#e2e9e1;--soft:#edf3ed;--gold:#d8c69b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.65}
+header{background:var(--green);color:#fff;padding:17px max(22px,calc((100% - 1080px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:750;letter-spacing:.06em}.tag{font-size:11px;color:#d9e6dc;letter-spacing:.12em}
+.hero{background:linear-gradient(135deg,#244c3b,#38654d);color:white;padding:44px 22px 48px}
+.hero-inner{max-width:1080px;margin:auto}.eyebrow{font-size:11px;letter-spacing:.18em;color:#d7e5d9}
+h1{font-size:clamp(27px,4vw,39px);line-height:1.3;margin:9px 0 12px}.hero p{max-width:720px;color:#e0e9e1;margin:0;font-size:14px}
+.wrap{max-width:1080px;margin:30px auto;padding:0 20px 55px;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:23px;box-shadow:0 7px 24px rgba(35,70,52,.045)}
+.panel h2{font-size:19px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted);margin:0 0 20px}
+.field{margin:0 0 16px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.hint{font-size:11px;color:var(--muted);font-weight:400;margin-left:5px}
+input,select,textarea{width:100%;border:1px solid #dce4dc;border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink);font:inherit;font-size:13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#72947b;box-shadow:0 0 0 3px #eaf1eb}
+textarea{resize:vertical;min-height:76px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checks{display:flex;flex-wrap:wrap;gap:9px 14px;padding:5px 0}
+.checks label{font-size:12px;font-weight:500;display:flex;align-items:center;gap:6px;margin:0}
+.checks input{width:auto;accent-color:var(--green)}
+button{border:0;border-radius:9px;padding:11px 16px;font-weight:700;font-size:13px;cursor:pointer}
+.primary{background:var(--green);color:white;width:100%;padding:14px}
+.primary:hover{background:var(--green2)}
+.secondary{background:var(--soft);color:var(--green);border:1px solid var(--line)}
+.actions{display:flex;gap:9px;margin-top:13px}.actions button{flex:1}
+.output{min-height:390px;background:#f8faf7;border:1px solid var(--line);border-radius:10px;padding:15px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;color:#34463a}
+.placeholder{color:#89968d;text-align:center;padding:105px 12px}
+.notice{background:#f6f3e9;border:1px solid #eee6d2;border-radius:10px;padding:11px 13px;font-size:11px;color:#6c624a;margin-top:15px}
+footer{text-align:center;color:#879188;font-size:11px;padding:20px}
+@media(max-width:760px){.wrap{grid-template-columns:1fr;margin-top:20px}.tag{display:none}.panel{padding:19px}.hero{padding:35px 22px}}
+@media(max-width:420px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">華語教學・備課系統</div>
+  <div class="tag">AI-POWERED TEACHING ASSISTANT</div>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">TOOL 01 / VOCABULARY SLIDES</div>
+    <h1>生詞簡報製作提示詞生成器</h1>
+    <p>輸入教學目標與學習者條件，產生結構清楚、符合華語程度的簡報製作提示詞，協助教師更有效率地準備生詞課程。</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="panel">
+    <h2>教學條件設定</h2>
+    <p class="sub">請填寫以下資料，系統會依照條件組合提示詞。</p>
+
+    <div class="field">
+      <label for="words">一、目標生詞 <span class="hint">必填，可輸入多個</span></label>
+      <textarea id="words" placeholder="例如：計畫、安排、決定、準備"></textarea>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="level">二、學生程度</label>
+        <select id="level">
+          <option value="A1 初級入門">A1 初級入門</option>
+          <option value="A2 初級基礎">A2 初級基礎</option>
+          <option value="B1 進階級" selected>B1 進階級</option>
+          <option value="B2 高階級">B2 高階級</option>
+          <option value="C1 流利級">C1 流利級</option>
+          <option value="C2 精通級">C2 精通級</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pages">三、簡報頁數</label>
+        <select id="pages">
+          <option>5–7 頁</option><option selected>8–10 頁</option><option>11–15 頁</option><option>依教學內容調整</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="known">四、學生已學過的詞彙</label>
+      <textarea id="known" placeholder="例如：週末、朋友、去、買、工作、時間"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="grammar">五、學生已學過的語法</label>
+      <textarea id="grammar" placeholder="例如：想＋動詞、在＋地方＋動詞、因為……所以……"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="context">六、教學情境／主題</label>
+      <input id="context" type="text" placeholder="例如：日常生活、購物、旅行、校園生活">
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="duration">七、課程時間</label>
+        <select id="duration">
+          <option>15 分鐘</option><option selected>30 分鐘</option><option>45 分鐘</option><option>50 分鐘</option><option>其他／依內容調整</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="style">八、簡報風格</label>
+        <select id="style">
+          <option selected>簡潔清楚、圖文並茂</option>
+          <option>活潑可愛、適合初級學習者</option>
+          <option>現代極簡、重點明確</option>
+          <option>情境式、生活化</option>
+          <option>教師講授型、資訊完整</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>九、簡報內容需求</label>
+      <div class="checks">
+        <label><input type="checkbox" id="pinyin" checked> 拼音</label>
+        <label><input type="checkbox" id="meaning" checked> 詞義與詞性</label>
+        <label><input type="checkbox" id="examples" checked> 例句</label>
+        <label><input type="checkbox" id="visual" checked> 圖片／情境建議</label>
+        <label><input type="checkbox" id="practice" checked> 練習活動</label>
+        <label><input type="checkbox" id="review" checked> 課堂複習</label>
+      </div>
+    </div>
+
+    <button class="primary" id="generate">✨ 生成簡報製作提示詞</button>
+    <div class="notice">提醒：本工具負責產生提示詞，不會直接生成 PowerPoint 檔案或圖片。請將右側提示詞複製到你使用的 AI 工具中。</div>
+  </section>
+
+  <section class="panel">
+    <h2>生成結果</h2>
+    <p class="sub">確認內容後，可以一鍵複製，貼到 ChatGPT、Gemini 或其他 AI 工具。</p>
+    <div id="output" class="output"><div class="placeholder">完成左側設定後，點擊「生成簡報製作提示詞」。<br>生成的提示詞會顯示在這裡。</div></div>
+    <div class="actions">
+      <button class="secondary" id="copy">複製提示詞</button>
+      <button class="secondary" id="clear">清除內容</button>
+    </div>
+    <div class="notice">設計原則：以學習者程度為核心，優先使用已學過的詞彙與語法，避免例句出現不必要的語言難度。</div>
+  </section>
+</main>
+<footer>AI 華語教學備課系統｜生詞簡報製作提示詞生成器</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let currentPrompt = "";
+
+function generatePrompt() {
+  const words = $("words").value.trim();
+  if (!words) {
+    alert("請先輸入至少一個目標生詞！");
+    $("words").focus();
+    return;
+  }
+  const level = $("level").value;
+  const pages = $("pages").value;
+  const known = $("known").value.trim() || "未提供；請採用該程度最常見、最基礎的已學詞彙，並清楚標示假設。";
+  const grammar = $("grammar").value.trim() || "未提供；請採用該程度常見且簡單的語法，避免超出程度。";
+  const context = $("context").value.trim() || "日常生活情境";
+  const duration = $("duration").value;
+  const style = $("style").value;
+
+  const content = [];
+  if ($("pinyin").checked) content.push("標示正確的漢語拼音與聲調");
+  if ($("meaning").checked) content.push("說明詞性、核心詞義及常見搭配");
+  if ($("examples").checked) content.push("提供自然、符合程度的例句");
+  if ($("visual").checked) content.push("提出適合的圖片或生活情境視覺建議");
+  if ($("practice").checked) content.push("設計由理解到運用的練習活動");
+  if ($("review").checked) content.push("安排簡短的課堂複習或檢核");
+
+  currentPrompt = `你是一位具有華語教學專業知識的教師與教材設計者。請根據以下條件，製作一份可直接用於課堂教學的「生詞教學簡報」內容。
+
+【一、教學基本資料】
+目標生詞：${words}
+學習者程度：${level}
+學生已學過的詞彙：${known}
+學生已學過的語法：${grammar}
+教學情境／主題：${context}
+課程時間：${duration}
+預計簡報頁數：${pages}
+簡報視覺風格：${style}
+
+【二、教學內容要求】
+請依照適合的教學順序安排簡報，內容可包含：
+1. 封面：課程主題與學習目標。
+2. 生詞導入：利用圖片、問題或生活情境引起學習動機。
+3. 生詞講解：逐一說明目標生詞的詞性、核心詞義、常見搭配及使用情境。
+4. 例句示範：提供自然且符合學習者程度的句子。
+5. 理解確認：設計簡短問題，確認學生是否理解詞義。
+6. 引導練習：安排填空、選擇、配對或口語練習。
+7. 應用活動：讓學生在${context}情境中實際使用目標生詞。
+8. 複習與總結：整理本課重點並檢查學習成果。
+
+【三、語言難度與例句規範】
+1. 必須以${level}學習者的理解能力為基準，不要使用超出程度的詞彙或語法。
+2. 優先使用「學生已學過的詞彙」與「學生已學過的語法」。
+3. 除目標生詞外，例句中不要任意加入尚未學過的生詞、複雜語法或不必要的修飾語。
+4. 例句必須自然、正確，並能清楚呈現目標生詞的意思與用法。
+5. 若為A1或A2程度，每個示範例句以不超過12個中文字為原則；若難以符合，請優先維持句子簡單。
+6. 每個目標生詞請另外提供5個例句，並且該例句區塊只輸出中文句子，以1至5編號；不要加拼音、翻譯或解釋。
+7. 不要為了湊頁數而重複內容，也不要提供與目標生詞無關的例句。
+
+【四、簡報呈現要求】
+${content.length ? content.map((x,i)=>(i+1)+". "+x).join("\n") : "請以清楚、精簡的方式呈現詞彙教學重點。"}
+每一頁請提供：
+- 頁面標題
+- 可直接放入投影片的精簡文字
+- 教師可使用的提問或引導語
+- 必要時提供圖片、圖示或版面配置建議
+
+請避免每頁文字過多。教學說明要清楚，投影片文字要簡潔，並區分「投影片內容」與「教師備課備註」。
+
+【五、輸出格式】
+請依照投影片順序逐頁輸出，標示「第1頁、第2頁……」。
+最後附上：
+1. 本課教學目標
+2. 目標生詞清單
+3. 教學流程與時間分配
+4. 學生可能遇到的困難及教師提醒
+
+請直接產出完整的簡報內容，不要只提供製作建議。所有內容均須符合上述教學條件。`;
+
+  $("output").textContent = currentPrompt;
+}
+
+$("generate").addEventListener("click", generatePrompt);
+$("copy").addEventListener("click", async () => {
+  if (!currentPrompt) { alert("請先生成提示詞！"); return; }
+  try {
+    await navigator.clipboard.writeText(currentPrompt);
+    $("copy").textContent = "已複製！";
+    setTimeout(() => $("copy").textContent = "複製提示詞", 1600);
+  } catch (e) {
+    const area = document.createElement("textarea");
+    area.value = currentPrompt;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+    alert("提示詞已複製！");
+  }
+});
+$("clear").addEventListener("click", () => {
+  ["words","known","grammar","context"].forEach(id => $(id).value = "");
+  $("output").innerHTML = '<div class="placeholder">完成左側設定後，點擊「生成簡報製作提示詞」。<br>生成的提示詞會顯示在這裡。</div>';
+  currentPrompt = "";
+});
+</script>
+</body>
+</html>
